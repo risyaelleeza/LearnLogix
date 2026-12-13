@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARNLOGIX - Course Registration</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6f42c1;
+            --secondary-color: #e83e8c;
+            --accent-color: #20c997;
+            --dark-bg: #2c1810;
+            --light-purple: #8b5cf6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .course-card {
+            border: none;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 30px;
+            border-radius: 15px;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+        
+        .course-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .availability-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        
+        .login-form, .signup-form, .course-registration {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .page-content {
+            min-height: 60vh;
+            padding: 50px 0;
+        }
+        
+        .course-detail {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 40px 0;
+            color: white;
+        }
+        
+        .course-registration {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+        }
+        
+        .stats-section {
+            background: var(--dark-bg);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        .about-section, .contact-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 0;
+            color: white;
+        }
+        
+        .achievement-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid rgba(111, 66, 193, 0.3);
+            padding: 12px 15px;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+        }
+        
+        .form-select {
+            border-radius: 10px;
+            border: 2px solid rgba(111, 66, 193, 0.3);
+            padding: 12px 15px;
+        }
+        
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+        }
+        
+        .courses-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 60px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .filter-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .course-grid {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-primary d-flex align-items-center" href="#" onclick="showPage('home')">
+                <img src="learnlogix.png" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                LEARNLOGIX
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('home')">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('courses')">COURSES</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('about')">ABOUT US</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('contact')">CONTACT</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('login')">LOG IN</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('signup')">SIGN UP</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page" style="margin-top: 80px;">
+        <div class="hero-section text-center">
+            <div class="container">
+                <h1 class="display-4 mb-4">Upgrade Your Skills</h1>
+                <p class="lead mb-4">Create your account in minutes and unlock access to premium services.</p>
+                <button class="btn btn-light btn-lg" onclick="showPage('signup')">Get Started</button>
+            </div>
+        </div>
+
+        <!-- Programming Courses -->
+        <div class="programming-courses-section">
+            <div class="container">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="text-center mb-4 text-white">Programming Courses</h2>
+                        <div class="text-end mb-3">
+                            <a href="#" class="text-decoration-none text-white" onclick="toggleCoursesByClass('additional-course', 'seeAllCardProgramming', 'seeAllTextProgramming')">
+                                <span id="seeAllTextProgramming">See All</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Courses -->
+                <div class="row" id="coursesContainer">
+                    <div class="col-md-6 col-lg-4 course-item">
+                        <div class="card course-card h-100 position-relative" onclick="showCourseDetail('html')">
+                            <span class="badge bg-success availability-badge">5 seats left</span>
+                            <div class="card-body text-center">
+                                <i class="fab fa-html5 course-icon text-danger"></i>
+                                <h5 class="card-title">HTML</h5>
+                                <p class="text-muted">200+ Students</p>
+                                <button class="btn btn-primary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 course-item">
+                        <div class="card course-card h-100 position-relative" onclick="showCourseDetail('java')">
+                            <span class="badge bg-warning availability-badge">3 seats left</span>
+                            <div class="card-body text-center">
+                                <i class="fab fa-java course-icon text-primary"></i>
+                                <h5 class="card-title">Java</h5>
+                                <p class="text-muted">200+ Students</p>
+                                <button class="btn btn-primary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 course-item">
+                        <div class="card course-card h-100 position-relative" onclick="showCourseDetail('cpp')">
+                            <span class="badge bg-danger availability-badge">1 seat left</span>
+                            <div class="card-body text-center">
+                                <i class="fas fa-code course-icon text-info"></i>
+                                <h5 class="card-title">C++</h5>
+                                <p class="text-muted">200+ Students</p>
+                                <button class="btn btn-primary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 course-item">
+                        <div class="card course-card h-100 position-relative" onclick="showCourseDetail('css')">
+                            <span class="badge bg-secondary availability-badge">Waiting list</span>
+                            <div class="card-body text-center">
+                                <i class="fab fa-css3-alt course-icon text-primary"></i>
+                                <h5 class="card-title">CSS</h5>
+                                <p class="text-muted">200+ Students</p>
+                                <button class="btn btn-secondary">Waiting List</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- See All Card -->
+                    <div class="col-md-6 col-lg-4 course-item" id="seeAllCardProgramming">
+                        <div class="card course-card h-100 d-flex align-items-center justify-content-center text-center" style="cursor: pointer;" onclick="toggleCoursesByClass('additional-course', 'seeAllCardProgramming', 'seeAllTextProgramming')">
+                            <div class="card-body">
+                                <i class="fas fa-chevron-down fa-2x text-secondary mb-2"></i>
+                                <h5 class="card-title">See All Programming Courses</h5>
+                                <p class="text-muted small">More courses are available</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hidden Courses -->
+                    <div class="col-md-6 col-lg-4 course-item additional-course" style="display: none;">
+                        <div class="card course-card h-100 position-relative" onclick="showCourseDetail('php')">
+                            <span class="badge bg-success availability-badge">8 seats left</span>
+                            <div class="card-body text-center">
+                                <i class="fab fa-php course-icon text-secondary"></i>
+                                <h5 class="card-title">PHP & MySQL</h5>
+                                <p class="text-muted">150+ Students</p>
+                                <button class="btn btn-primary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 course-item additional-course" style="display: none;">
+                        <div class="card course-card h-100 position-relative" onclick="showCourseDetail('javascript')">
+                            <span class="badge bg-success availability-badge">6 seats left</span>
+                            <div class="card-body text-center">
+                                <i class="fab fa-js-square course-icon text-warning"></i>
+                                <h5 class="card-title">JavaScript</h5>
+                                <p class="text-muted">180+ Students</p>
+                                <button class="btn btn-primary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 course-item additional-course" style="display: none;">
+                        <div class="card course-card h-100 position-relative" onclick="showCourseDetail('python')">
+                            <span class="badge bg-success availability-badge">4 seats left</span>
+                            <div class="card-body text-center">
+                                <i class="fab fa-python course-icon text-warning"></i>
+                                <h5 class="card-title">Python</h5>
+                                <p class="text-muted">220+ Students</p>
+                                <button class="btn btn-primary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Courses -->
+        <div class="container">
+            <div class="row">
+                <div class="technology-courses-section">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2 class="text-center mb-4 text-white">Technology Courses</h2>
+                            <div class="text-end mb-3">
+                                <a href="#" class="text-decoration-none text-white" onclick="toggleCoursesByClass('additional-course-tech', 'seeAllTechCard', 'seeAllTextTech')">
+                                <span id="seeAllTextTech">See All</span>
+                                </a>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Courses -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('dsml')">
+                        <span class="badge bg-success availability-badge">5 seats left</span>
+                        <div class="card-body text-center">
+                            <img src="dsml.png" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Data Science & Machine Learning</h5>
+                            <p class="text-muted">200+ Students</p>
+                            <a href="course_details.php?course=technology" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('app')">
+                        <span class="badge bg-warning availability-badge">3 seats left</span>
+                        <div class="card-body text-center">
+                            <img src="app.png" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Android App Development</h5>
+                            <p class="text-muted">200+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('cybersecurity')">
+                        <span class="badge bg-danger availability-badge">1 seat left</span>
+                        <div class="card-body text-center">
+                            <img src="cybersecurity.png" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Cybersecurity Fundamentals</h5>
+                            <p class="text-muted">200+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('ai')">
+                        <span class="badge bg-secondary availability-badge">Waiting list</span>
+                        <div class="card-body text-center">
+                            <img src="ai.png" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Artificial Intelligence Basics</h5>
+                            <p class="text-muted">200+ Students</p>
+                            <button class="btn btn-secondary">Waiting List</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- See All Tech Card -->
+                <div class="col-md-6 col-lg-4 course-item" id="seeAllTechCard">
+                    <div class="card course-card h-100 d-flex align-items-center justify-content-center text-center" style="cursor: pointer;" onclick="toggleCoursesByClass('additional-course-tech', 'seeAllTechCard', 'seeAllTextTech')">
+                        <div class="card-body">
+                            <i class="fas fa-chevron-down fa-2x text-secondary mb-2"></i>
+                            <h5 class="card-title">See All Technology Courses</h5>
+                            <p class="text-muted small">More courses are available</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Courses -->
+                <div class="col-md-6 col-lg-4 course-item additional-course-tech" style="display: none;">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('iot')">
+                        <span class="badge bg-success availability-badge">8 seats left</span>
+                        <div class="card-body text-center">
+                            <img src="iot.png" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Internet of Things (IoT) Introduction</h5>
+                            <p class="text-muted">150+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 course-item additional-course-tech" style="display: none;">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('hacking')">
+                        <span class="badge bg-success availability-badge">6 seats left</span>
+                        <div class="card-body text-center">
+                            <img src="hacking.png" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Ethical Hacking & Penetration Testing</h5>
+                            <p class="text-muted">180+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 course-item additional-course-tech" style="display: none;">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('web3')">
+                        <span class="badge bg-success availability-badge">4 seats left</span>
+                        <div class="card-body text-center">
+                            <img src="web3.jpg" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Blockchain and Web3 Development</h5>
+                            <p class="text-muted">220+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Digital Marketing Courses -->
+        <div class="container">
+            <div class="row">
+                <div class="digital-marketing-courses-section">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                        <h2 class="text-center mb-4 text-white">Digital Marketing Courses</h2>
+                            <div class="text-end mb-3">
+                                <a href="#" class="text-decoration-none text-white" onclick="toggleCoursesByClass('additional-course-dm', 'seeAllDMCard', 'seeAllTextDM')">
+                                <span id="seeAllTextDM">See All</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+
+                <!-- Main Courses -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('socmed')">
+                        <span class="badge bg-success availability-badge">5 seats left</span>
+                        <div class="card-body text-center">
+                            <img src="socmed.png" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Social Media Marketing</h5>
+                            <p class="text-muted">200+ Students</p>
+                            <a href="course_details.php?course=digital_marketing" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('SEO')">
+                        <span class="badge bg-warning availability-badge">3 seats left</span>
+                        <div class="card-body text-center">
+                            <i class="fab fa-searchengin course-icon text-primary"></i>
+                            <h5 class="card-title">SEO (Search Engine Optimization) Strategies</h5>
+                            <p class="text-muted">200+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('google')">
+                        <span class="badge bg-danger availability-badge">1 seat left</span>
+                        <div class="card-body text-center">
+                            <img src="google.jpg" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Google Ads & Analytics</h5>
+                            <p class="text-muted">200+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('cm')">
+                        <span class="badge bg-secondary availability-badge">Waiting list</span>
+                        <div class="card-body text-center">
+                            <i class="fas fa-pen-nib course-icon text-primary"></i>
+                            <h5 class="card-title">Content Marketing</h5>
+                            <p class="text-muted">200+ Students</p>
+                            <button class="btn btn-secondary">Waiting List</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- See All Button Card -->
+                <div class="col-md-6 col-lg-4 course-item" id="seeAllDMCard">
+                    <div class="card course-card h-100 d-flex align-items-center justify-content-center text-center" style="cursor: pointer;" onclick="toggleCoursesByClass('additional-course-dm', 'seeAllDMCard', 'seeAllTextDM')">
+                        <div class="card-body">
+                            <i class="fas fa-chevron-down fa-2x text-secondary mb-2"></i>
+                            <h5 class="card-title">See All Digital Marketing Courses</h5>
+                            <p class="text-muted small">More courses are available</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Courses -->
+                <div class="col-md-6 col-lg-4 course-item additional-course-dm" style="display: none;">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('youtube')">
+                        <span class="badge bg-success availability-badge">8 seats left</span>
+                        <div class="card-body text-center">
+                            <i class="fab fa-youtube course-icon text-danger"></i>
+                            <h5 class="card-title">YouTube Marketing</h5>
+                            <p class="text-muted">150+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 course-item additional-course-dm" style="display: none;">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('brand')">
+                        <span class="badge bg-success availability-badge">6 seats left</span>
+                        <div class="card-body text-center">
+                            <img src="brand.png" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Brand Storytelling</h5>
+                            <p class="text-muted">180+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 course-item additional-course-dm" style="display: none;">
+                    <div class="card course-card h-100 position-relative" onclick="showCourseDetail('copywriting')">
+                        <span class="badge bg-success availability-badge">4 seats left</span>
+                        <div class="card-body text-center">
+                            <img src="copywriting.jpg" alt="Logo" width="80" height="80" class="me-2 rounded" />
+                            <h5 class="card-title">Copywriting Masterclass</h5>
+                            <p class="text-muted">220+ Students</p>
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">1000+</div>
+                            <div>Students Enrolled</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">20+</div>
+                            <div>Courses Available</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">95%</div>
+                            <div>Success Rate</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div>Support</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page" style="display: none; margin-top: 80px;">
+        <div class="page-content">
+            <div class="container">
+                <div class="login-form">
+                    <h3 class="text-center mb-4">Log in</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Username/Student ID/Email address</label>
+                            <input type="text" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember Me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mb-3">Log in</button>
+                        <div class="text-center">
+                            <a href="#" class="text-decoration-none">Forgot Password?</a>
+                        </div>
+                        <hr>
+                        <div class="text-center">
+                            <span>or </span>
+                            <a href="#" onclick="showPage('signup')" class="text-decoration-none">Sign up</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="signup-page" class="page" style="display: none; margin-top: 80px;">
+        <div class="page-content">
+            <div class="container">
+                <div class="signup-form" style="max-width: 600px;">
+                    <h3 class="text-center mb-4">Sign up</h3>
+                    <p class="text-center text-muted mb-4">Create Account</p>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="fullName" placeholder="Daniel Gallego" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="dateOfBirth" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="emailAddress" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="emailAddress" placeholder="hello@reallygreatsite.com" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="contact" class="form-label">Contact Number</label>
+                                <input type="tel" class="form-control" id="contact" placeholder="+60 12-345 6789" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="occupation" class="form-label">Occupation</label>
+                                <input type="text" class="form-control" id="occupation" placeholder="Software Developer" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="levelOfStudy" class="form-label">Level of Study</label>
+                                <select class="form-select" id="levelOfStudy" required>
+                                    <option value="">Select Level</option>
+                                    <option value="high-school">High School</option>
+                                    <option value="diploma">Diploma</option>
+                                    <option value="bachelor">Bachelor's Degree</option>
+                                    <option value="master">Master's Degree</option>
+                                    <option value="phd">PhD</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" placeholder="**********" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="**********" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mb-3">Create Account</button>
+                        <hr>
+                        <div class="text-center">
+                            <span>or </span>
+                            <a href="#" onclick="showPage('login')" class="text-decoration-none">Log in</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Detail Pages -->
+    <div id="course-detail" class="page" style="display: none; margin-top: 80px;">
+        <div class="course-detail">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div id="course-content">
+                            <div id="course-content">
+                                <!-- Course content will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="course-registration">
+                            <h4 class="mb-4">COURSE REGISTRATION</h4>
+                            <p class="text-muted small mb-4">Create your account in minutes and unlock access to premium services.</p>
+                            
+                            <div class="mb-3">
+                                <label for="courseDuration" class="form-label">Duration:</label>
+                                <select class="form-select" id="courseDuration">
+                                    <option value="1">1 Month</option>
+                                    <option value="3">3 Months</option>
+                                    <option value="6">6 Months</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-primary w-100 mb-3">REGISTER NOW!</button>
+                            
+                            <p class="small text-muted">By registering, you agree to receive occasional updates and offers from us. You can unsubscribe at any time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page" style="display: none; margin-top: 80px;">
+        <div class="about-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <h2 class="text-center mb-5">About Us</h2>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <h4>Our Vision</h4>
+                                <p>We believe every brand has a unique narrative that deserves to be told. Our vision is to empower businesses to express their identity and connect with their audience through compelling design and strategic marketing.</p>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <h4>Our Mission</h4>
+                                <p>Our mission is to provide impactful creative solutions tailored to each client's needs. We aim to build long-lasting partnerships through collaboration, innovation, and a commitment to excellence.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-section text-center">
+                            <h3 class="mb-4">ACHIEVEMENTS</h3>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="achievement-item">
+                                        <i class="fas fa-trophy text-warning fa-3x mb-3"></i>
+                                        <h5>Excellence Award 2024</h5>
+                                        <p>Best Online Learning Platform</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="achievement-item">
+                                        <i class="fas fa-medal text-success fa-3x mb-3"></i>
+                                        <h5>Industry Recognition</h5>
+                                        <p>Top 10 EdTech Companies</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="achievement-item">
+                                        <i class="fas fa-star text-info fa-3x mb-3"></i>
+                                        <h5>Student Choice Award</h5>
+                                        <p>Highest Rated Courses</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Page -->
+    <div id="courses-page" class="page" style="display: none; margin-top: 80px;">
+        <div class="page-content">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <h2 class="text-center mb-4 text-white">All Courses</h2>
+                
+                        <!-- Filter Section -->
+                        <div class="filter-section">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label class="form-label text-white">Filter by Level:</label>
+                                    <select class="form-select" id="levelFilter">
+                                        <option value="">All Levels</option>
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate">Intermediate</option>
+                                        <option value="advanced">Advanced</option>
+                                        <option value="expert">Expert</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-white">Search:</label>
+                                    <input type="text" class="form-control" id="searchInput" placeholder="Search courses...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course Grid -->
+                        <div class="course-grid">
+                            <div class="row" id="courseGrid">
+                                <!-- Courses will be populated by JavaScript -->
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page contact-section" style="display: none; margin-top: 80px;">
+        <div class="contact-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <h2 class="text-center mb-5 text-white">Contact Us</h2>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="content-card">
+                                    <form>
+                                        <div class="mb-3">
+                                            <label for="contactName" class="form-label">Name</label>
+                                            <input type="text" class="form-control" id="contactName" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="contactEmail" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="contactEmail" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="contactMessage" class="form-label">Message</label>
+                                            <textarea class="form-control" id="contactMessage" rows="5" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Send Message</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="content-card">
+                                    <h5>Get in Touch</h5>
+                                    <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+                                    <div class="mt-4">
+                                        <p><i class="fas fa-envelope me-2"></i> info@LearnLogix.com</p>
+                                        <p><i class="fas fa-phone me-2"></i> +60186839526</p>
+                                        <p><i class="fas fa-map-marker-alt me-2"></i> LearnLogix Education Centre, Lot 12-03, Level 12, Menara Sentral, Jalan Tun Ismail, 50480 Kuala Lumpur, Malaysia.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Enhanced course data
+        const courses = {
+            //programming
+            html: {
+                title: 'HTML',
+                icon: 'fab fa-html5 text-danger',
+                description: 'HTML (Hypertext Markup Language) is a text-based approach to describing how content contained within an HTML file is structured. This markup tells a web browser how to display text, images and other forms of multimedia on a webpage.',
+                students: '200+',
+                level: 'beginner',
+                availability: '5 seats left',
+                category: "programming"
+            },
+            java: {
+                title: 'JAVA',
+                icon: 'fab fa-java text-primary',
+                description: 'Java is a high-level, object-oriented, general-purpose programming language developed by James Gosling and his team at Sun Microsystems and released in 1995, now owned by Oracle Corporation.',
+                students: '200+',
+                level: 'intermediate',
+                availability: '3 seats left',
+                category: "programming"
+            },
+            cpp: {
+              title: 'C++',
+                icon: 'fas fa-code text-info',
+                description: 'C++ is a high-level, general-purpose programming language. It is pronounced "C plus plus" and is an extension of the C programming language, designed by Bjarne Stroustrup.',
+                students: '150+',
+                level: 'intermediate',
+                availability: '1 seat left',
+                category: "programming"
+            },
+            css: {
+                title: 'CSS',
+                icon: 'fab fa-css3-alt text-primary',
+                description: 'Cascading Style Sheets (CSS) is a stylesheet language used to describe the presentation of a document written in HTML or XML.',
+                students: '200+',
+                level: 'beginner',
+                availability: 'Waiting list',
+                category: "programming"
+            },
+            php: {
+                title: 'PHP & MySQL',
+                icon: 'fab fa-php text-secondary',
+                description: 'PHP is a widely used, open-source scripting language primarily embedded in HTML and executed on the server-side. This course also covers MySQL database integration.',
+                students: '180+',
+                level: 'advanced',
+                availability: '2 seats left',
+                category: "programming"
+            },
+            javascript: {
+                title: 'JAVASCRIPT',
+                icon: 'fab fa-js-square text-warning',
+                description: 'JavaScript is a versatile, high-level programming language that is one of the core technologies of the World Wide Web, alongside HTML and CSS.',
+                students: '250+',
+                level: 'intermediate',
+                availability: '6 seats left',
+                category: "programming"
+            },
+            python: {
+                title: 'PYTHON',
+                icon: 'fab fa-python text-warning',
+                description: 'Python is a high-level, general-purpose programming language that is known for its simple and easy-to-read syntax.',
+                students: '300+',
+                level: 'advanced',
+                availability: '8 seats left',
+                category: "programming"
+            },
+
+            //technology
+            dsml: {
+                title: 'Data Science & Machine Learning',
+                icon: '<img src="dsml.png" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Data Science & Machine Learning focuses on extracting insights from data and building models that can learn and make predictions.',
+                students: '200+',
+                level: 'expert',
+                availability: '5 seats left',
+                category: "technology"
+            },
+            app: {
+                title: 'Android App Development',
+                icon: '<img src="app.png" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Android App Development teaches how to create mobile applications for Android devices using Java and Kotlin.',
+                students: '200+',
+                level: 'advanced',
+                availability: '3 seats left',
+                category: "technology"
+            },
+            cybersecurity: {
+                title: 'Cybersecurity Fundamentals',
+                icon: '<img src="cybersecurity.png" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Cybersecurity Fundamentals introduces the core concepts of protecting systems, networks, and data from cyber threats.',
+                students: '150+',
+                level: 'expert',
+                availability: '1 seat left',
+                category: "technology"
+            },
+            ai: {
+                title: 'Artificial Intelligence Basics',
+                icon: '<img src="ai.png" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Artificial Intelligence Basics explores how machines can mimic human intelligence to solve problems.',
+                students: '200+',
+                level: 'beginner',
+                availability: 'Waiting list',
+                category: "technology"
+            },
+            iot: {
+                title: 'Internet of Things (IoT) Introduction',
+                icon: '<img src="iot.png" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Internet of Things (IoT) Introduction covers how everyday devices can connect and exchange data over the internet.',
+                students: '180+',
+                level: 'beginner',
+                availability: '2 seats left',
+                category: "technology"
+            },
+            hacking: {
+                title: 'Ethical Hacking & Penetration Testing',
+                icon: '<img src="hacking.png" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Ethical Hacking & Penetration Testing teaches how to test systems for vulnerabilities in a legal and authorized way.',
+                students: '250+',
+                level: 'advanced',
+                availability: '6 seats left',
+                category: "technology"
+            },
+            web3: {
+                title: 'Blockchain and Web3 Development',
+                icon: '<img src="web3.jpg" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Blockchain and Web3 Development focuses on creating decentralized applications using blockchain technology.',
+                students: '300+',
+                level: 'intermediate',
+                availability: '8 seats left',
+                category: "technology"
+            },
+
+            //digital marketing
+            socmed: {
+                title: 'Social Media Marketing',
+                icon: '<img src="socmed.png" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Social Media Marketing teaches how to use platforms like Facebook, Instagram, and TikTok to promote brands.',
+                students: '200+',
+                level: 'beginner',
+                availability: '5 seats left',
+                category: "marketing"
+            },
+            SEO: {
+                title: 'SEO (Search Engine Optimization)',
+                icon: 'fab fa-searchengin text-primary',
+                description: 'SEO involves techniques to improve a website\'s visibility on search engines like Google.',
+                students: '200+',
+                level: 'expert',
+                availability: '3 seats left',
+                category: "marketing"
+            },
+            google: {
+                title: 'Google Ads & Analytics',
+                icon: '<img src="google.jpg" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Google Ads & Analytics teaches how to create paid advertising campaigns and track user behavior.',
+                students: '150+',
+                level: 'advanced',
+                availability: '1 seat left',
+                category: "marketing"
+            },
+            cm: {
+                title: 'Content Marketing',
+                icon: 'fas fa-pen-nib text-primary',
+                description: 'Content Marketing focuses on creating valuable and relevant content to attract and retain an audience.',
+                students: '200+',
+                level: 'beginner',
+                availability: 'Waiting list',
+                category: "marketing"
+           },
+            youtube: {
+                title: 'YouTube Marketing',
+                icon: '<img src="youtube.png" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'YouTube Marketing teaches how to create and promote videos to grow a YouTube channel.',
+                students: '180+',
+                level: 'advanced',
+                availability: '2 seats left',
+                category: "marketing"
+            },
+            brand: {
+                title: 'Brand Storytelling',
+                icon: '<img src="brand.png" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Brand Storytelling is about communicating a brand\'s message through compelling narratives.',
+                students: '250+',
+                level: 'intermediate',
+                availability: '6 seats left',
+                category: "marketing"
+            },
+            copywriting: {
+                title: 'Copywriting Masterclass',
+                icon: '<img src="copywriting.jpg" alt="Logo" width="80" height="80" class="me-2 rounded">',
+                description: 'Copywriting Masterclass focuses on writing persuasive and impactful content for websites, ads, and emails.',
+                students: '300+',
+                level: 'beginner',
+                availability: '8 seats left',
+                category: "marketing"
+            },
+        };
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.style.display = 'none');
+    
+            // Show selected page
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) {
+                targetPage.style.display = 'block';
+            }
+
+            // Special handling for courses page
+            if (pageId === 'courses') {
+                renderCourseGrid();
+            }
+    
+            // Update navbar active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+    
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        //See All/See less button
+        function toggleCoursesByClass(courseClass, seeAllCardId, seeAllTextId) {
+            const courses = document.querySelectorAll(`.${courseClass}`);
+            const seeAllCard = document.getElementById(seeAllCardId);
+            const toggleText = document.getElementById(seeAllTextId);
+
+            const isHidden = Array.from(courses).some(course => course.style.display === 'none' || course.style.display === '');
+
+            courses.forEach(course => {
+                course.style.display = isHidden ? 'block' : 'none';
+            });
+
+            if (seeAllCard) seeAllCard.style.display = isHidden ? 'none' : 'block';
+            if (toggleText) toggleText.textContent = isHidden ? 'See Less' : 'See All';
+        }
+
+        // Show course detail
+        function showCourseDetail(courseId) {
+            const course = courses[courseId];
+            if (!course) return;
+    
+            const courseContent = document.getElementById('course-content');
+
+            //Icon handling for both img tags and Font Awesome
+            let iconHTML = '';
+            if (course.icon.startsWith('<img')) {
+                iconHTML = course.icon;
+            } 
+
+            else{
+                iconHTML = `<i class="${course.icon}" style="font-size: 4rem;"></i>`;
+            }
+
+            courseContent.innerHTML = `
+                <h2 class="mb-4">About</h2>
+                <h3 class="mb-3" style="color: var(--accent-color);">${course.title}</h3>
+                <div class="mb-4">                       
+                     ${iconHTML}
+                </div>
+                <p class="lead mb-4">${course.description}</p>
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                    <h6>Students Enrolled:</h6>
+                    <p>${course.students}</p>
+                </div>
+                <div class="col-md-4">
+                    <h6>Available Levels:</h6>
+                    <p>${course.level.charAt(0).toUpperCase() + course.level.slice(1)}</p>
+                </div>
+                 <div class="col-md-4">
+                    <h6>Availability:</h6>
+                    <p>${course.availability}</p>
+                </div>
+                </div>
+                <a href="#" onclick="showPage('home')" class="btn btn-outline-light">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Courses
+                </a>
+            `;
+
+            // Hide all pages and show course detail
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.style.display = 'none');
+            document.getElementById('course-detail').style.display = 'block';
+    
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        //RenderCourseGrid function
+        function renderCourseGrid() {
+            const grid = document.getElementById('courseGrid');
+            if (!grid) return; // Safety check
+
+            // Get filter values with null checks
+            const levelFilter = document.getElementById('levelFilter')?.value || '';
+            const searchQuery = document.getElementById('searchInput')?.value.toLowerCase() || '';
+    
+            // Filter courses based on criteria
+            let filteredCourses = Object.keys(courses).filter(courseId => {
+                const course = courses[courseId];
+        
+                // Level filter
+                if (levelFilter && levelFilter !== 'all' && course.level !== levelFilter) {
+                    return false;
+                }
+        
+                // Search filter
+                if (searchQuery && !course.title.toLowerCase().includes(searchQuery) && 
+                !course.description.toLowerCase().includes(searchQuery)) {
+                    return false;
+                }
+        
+                return true;
+            });
+    
+            // Clear the grid
+            grid.innerHTML = '';
+    
+            // Generate course cards
+            filteredCourses.forEach(courseId => {
+            const course = courses[courseId];
+        
+                // Determine availability styling
+                const availabilityClass = course.availability === 'Waiting list' ? 'bg-secondary' : 
+                course.availability.includes('1') ? 'bg-danger' :
+                course.availability.includes('2') || course.availability.includes('3') ? 'bg-warning' : 'bg-success';
+                const buttonClass = course.availability === 'Waiting list' ? 'btn-secondary' : 'btn-primary';
+                const buttonText = course.availability === 'Waiting list' ? 'Waiting List' : 'Learn More';
+        
+                // Handle icon display properly
+                let iconHTML = '';
+                if (course.icon.startsWith('<img')) {
+                    // For image icons, remove the me-2 class and add course-icon class
+                    iconHTML = course.icon.replace('me-2', '').replace('rounded', 'rounded course-icon');
+                } 
+            
+                else {
+                // For Font Awesome icons
+                iconHTML = `<i class="${course.icon} course-icon"></i>`;
+                }
+        
+                const courseCard = `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card course-card h-100 position-relative" onclick="showCourseDetail('${courseId}')">
+                            <span class="badge ${availabilityClass} availability-badge">${course.availability}</span>
+                            <div class="card-body text-center">
+                                ${iconHTML}
+                                <h5 class="card-title mt-3">${course.title}</h5>
+                                <p class="text-muted">${course.students} Students</p>
+                                <p class="text-muted small">Level: ${course.level.charAt(0).toUpperCase() + course.level.slice(1)}</p>
+                                <button class="btn ${buttonClass}">${buttonText}</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += courseCard;
+            });
+    
+            // Show "no results" message if no courses match
+            if (filteredCourses.length === 0) {
+                grid.innerHTML = `
+                 <div class="col-12 text-center text-white">
+                    <h4>No courses found matching your criteria.</h4>
+                        <p>Try adjusting your filters or search terms.</p>
+                    </div>
+                `;
+            }
+        }
+
+        //Event listener setup with safety checks 
+        function setupEventListeners() {
+            // Filter event listeners with safety checks
+            const levelFilter = document.getElementById('levelFilter');
+            const searchInput = document.getElementById('searchInput');
+    
+            if (levelFilter) {
+                levelFilter.addEventListener('change', renderCourseGrid);
+            }
+    
+            if (searchInput) {
+                searchInput.addEventListener('input', renderCourseGrid);
+            }
+        }
+
+        // Form handling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup event listeners for filters 
+            setupEventListeners();
+    
+            // Login form
+            const loginForm = document.querySelector('#login-page form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('You have successfully login.');
+                    showPage ('home');
+                });
+            }
+
+            // Signup form
+            const signupForm = document.querySelector('#signup-page form');
+            if (signupForm) {
+                signupForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const password = document.getElementById('password').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+            
+                    if (password !== confirmPassword) {
+                        alert('Passwords do not match!');
+                        return;
+                    }
+            
+                    alert('Account created successfully!');
+                    showPage('login');
+                });
+            }
+
+            // Contact form
+            const contactForm = document.querySelector('#contact-page form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Message sent successfully!');
+                    this.reset();
+                });
+            }
+
+            // Course registration
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('btn-primary') && e.target.textContent === 'REGISTER NOW!') {
+                    alert(`Congratulations. You've successfully registered`);
+                    showPage ('home');
+                }
+            });
+        y});
+
+        // Initialize - show home page by default
+        showPage('home');
+    </script>
+</body>
+</html>
